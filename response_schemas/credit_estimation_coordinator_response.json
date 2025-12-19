@@ -1,0 +1,296 @@
+{
+  "agent_name": "Credit Estimation Coordinator",
+  "agent_id": "6945261a8c35493b7de6e9cb",
+  "agent_purpose": "Coordinate credit estimation workflow by routing to architecture and cost agents, then aggregating results",
+  "description": "Manager agent that coordinates architecture design and cost calculation",
+  "response_schema": {
+    "problemSummary": "string",
+    "complexity": "string",
+    "monthlyUsage": {
+      "sessions": "number",
+      "queriesPerSession": "number",
+      "totalQueries": "number",
+      "estimatedTokensPerQuery": "number",
+      "totalMonthlyTokens": "number"
+    },
+    "architecture": {
+      "agents": {
+        "count": "number",
+        "list": [
+          {
+            "name": "string",
+            "type": "string",
+            "purpose": "string"
+          }
+        ]
+      },
+      "knowledgeBases": {
+        "count": "number",
+        "description": "string"
+      },
+      "tools": [
+        {
+          "name": "string",
+          "description": "string"
+        }
+      ],
+      "rationale": "string"
+    },
+    "costBreakdown": {
+      "onetime": {
+        "agents": "number",
+        "knowledgeBases": "number",
+        "tools": "number",
+        "total": "number"
+      },
+      "monthly": {
+        "total": "number",
+        "itemized": [
+          {
+            "category": "string",
+            "description": "string",
+            "quantity": "number",
+            "unitCost": "number",
+            "totalCost": "number"
+          }
+        ]
+      },
+      "annual": "number"
+    },
+    "costDrivers": [
+      "string"
+    ],
+    "optimizationTips": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "problemSummary": "Design and cost estimation for a customer support chatbot using GPT-5. It will handle 3,000 monthly sessions, each with 5 queries, leveraging 2 knowledge bases.",
+    "complexity": "Medium",
+    "monthlyUsage": {
+      "sessions": 3000,
+      "queriesPerSession": 5,
+      "totalQueries": 15000,
+      "estimatedTokensPerQuery": 1485,
+      "totalMonthlyTokens": 22275000
+    },
+    "architecture": {
+      "agents": {
+        "count": 2,
+        "list": [
+          {
+            "name": "Chatbot Manager Agent",
+            "type": "manager",
+            "purpose": "Route queries, maintain session context, manage conversation state."
+          },
+          {
+            "name": "Support Specialist Agent",
+            "type": "specialist",
+            "purpose": "Retrieve and synthesize answers from integrated knowledge bases."
+          }
+        ]
+      },
+      "knowledgeBases": {
+        "count": 2,
+        "description": "Two structured KBs (product help articles, FAQs), each moderate in size, accessed via semantic retrieval on every query."
+      },
+      "tools": [
+        {
+          "name": "Knowledge Base Retrieval",
+          "description": "Connectors to fetch relevant entries from both knowledge bases for each query."
+        }
+      ],
+      "rationale": "Two-agent setup for effective session management and support, with two KBs and retrieval tooling; architecture fits robust customer support needs."
+    },
+    "costBreakdown": {
+      "onetime": {
+        "agents": 100,
+        "knowledgeBases": 400,
+        "tools": 50,
+        "total": 550
+      },
+      "monthly": {
+        "total": 900.5,
+        "itemized": [
+          {
+            "category": "Agent Maintenance",
+            "description": "Manager + Specialist agents",
+            "quantity": 2,
+            "unitCost": 62.5,
+            "totalCost": 125
+          },
+          {
+            "category": "Manager Agent Uplift",
+            "description": "Extra cost for manager capabilities",
+            "quantity": 1,
+            "unitCost": 25,
+            "totalCost": 25
+          },
+          {
+            "category": "Knowledge Base Maintenance",
+            "description": "2 KBs @ 100 credits each",
+            "quantity": 2,
+            "unitCost": 100,
+            "totalCost": 200
+          },
+          {
+            "category": "Knowledge Base Retrieval",
+            "description": "Estimated 30M tokens retrieved/mo @ 0.001 credit/1000 tokens",
+            "quantity": 45000,
+            "unitCost": 0.001,
+            "totalCost": 45
+          },
+          {
+            "category": "Model Token Usage",
+            "description": "22.275M tokens @ 0.02 credits/1K tokens",
+            "quantity": 22275,
+            "unitCost": 0.02,
+            "totalCost": 445.5
+          },
+          {
+            "category": "Tool Integration",
+            "description": "1 tool @ 25 credits/mo",
+            "quantity": 1,
+            "unitCost": 25,
+            "totalCost": 25
+          },
+          {
+            "category": "Session Overhead",
+            "description": "1.5K units @ 10 credits/1K sessions",
+            "quantity": 1.5,
+            "unitCost": 10,
+            "totalCost": 15
+          }
+        ]
+      },
+      "annual": 10806
+    },
+    "costDrivers": [
+      "Model token usage (GPT-5 costs are significant at high volume)",
+      "Knowledge base maintenance and retrieval fees",
+      "Agent management overhead (manager agent costs)"
+    ],
+    "optimizationTips": [
+      "Switch to GPT-5-mini/nano if possible to reduce token costs.",
+      "Optimize KB retrieval to minimize token/context size per query.",
+      "Monitor and optimize token usage per query.",
+      "Consolidate agents if functional scope allows."
+    ]
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "problemSummary": "Design and cost estimation for a customer support chatbot using GPT-5. It will handle 3,000 monthly sessions, each with 5 queries, leveraging 2 knowledge bases.",
+    "complexity": "Medium",
+    "monthlyUsage": {
+      "sessions": 3000,
+      "queriesPerSession": 5,
+      "totalQueries": 15000,
+      "estimatedTokensPerQuery": 1485,
+      "totalMonthlyTokens": 22275000
+    },
+    "architecture": {
+      "agents": {
+        "count": 2,
+        "list": [
+          {
+            "name": "Chatbot Manager Agent",
+            "type": "manager",
+            "purpose": "Route queries, maintain session context, manage conversation state."
+          },
+          {
+            "name": "Support Specialist Agent",
+            "type": "specialist",
+            "purpose": "Retrieve and synthesize answers from integrated knowledge bases."
+          }
+        ]
+      },
+      "knowledgeBases": {
+        "count": 2,
+        "description": "Two structured KBs (product help articles, FAQs), each moderate in size, accessed via semantic retrieval on every query."
+      },
+      "tools": [
+        {
+          "name": "Knowledge Base Retrieval",
+          "description": "Connectors to fetch relevant entries from both knowledge bases for each query."
+        }
+      ],
+      "rationale": "Two-agent setup for effective session management and support, with two KBs and retrieval tooling; architecture fits robust customer support needs."
+    },
+    "costBreakdown": {
+      "onetime": {
+        "agents": 100,
+        "knowledgeBases": 400,
+        "tools": 50,
+        "total": 550
+      },
+      "monthly": {
+        "total": 900.5,
+        "itemized": [
+          {
+            "category": "Agent Maintenance",
+            "description": "Manager + Specialist agents",
+            "quantity": 2,
+            "unitCost": 62.5,
+            "totalCost": 125
+          },
+          {
+            "category": "Manager Agent Uplift",
+            "description": "Extra cost for manager capabilities",
+            "quantity": 1,
+            "unitCost": 25,
+            "totalCost": 25
+          },
+          {
+            "category": "Knowledge Base Maintenance",
+            "description": "2 KBs @ 100 credits each",
+            "quantity": 2,
+            "unitCost": 100,
+            "totalCost": 200
+          },
+          {
+            "category": "Knowledge Base Retrieval",
+            "description": "Estimated 30M tokens retrieved/mo @ 0.001 credit/1000 tokens",
+            "quantity": 45000,
+            "unitCost": 0.001,
+            "totalCost": 45
+          },
+          {
+            "category": "Model Token Usage",
+            "description": "22.275M tokens @ 0.02 credits/1K tokens",
+            "quantity": 22275,
+            "unitCost": 0.02,
+            "totalCost": 445.5
+          },
+          {
+            "category": "Tool Integration",
+            "description": "1 tool @ 25 credits/mo",
+            "quantity": 1,
+            "unitCost": 25,
+            "totalCost": 25
+          },
+          {
+            "category": "Session Overhead",
+            "description": "1.5K units @ 10 credits/1K sessions",
+            "quantity": 1.5,
+            "unitCost": 10,
+            "totalCost": 15
+          }
+        ]
+      },
+      "annual": 10806
+    },
+    "costDrivers": [
+      "Model token usage (GPT-5 costs are significant at high volume)",
+      "Knowledge base maintenance and retrieval fees",
+      "Agent management overhead (manager agent costs)"
+    ],
+    "optimizationTips": [
+      "Switch to GPT-5-mini/nano if possible to reduce token costs.",
+      "Optimize KB retrieval to minimize token/context size per query.",
+      "Monitor and optimize token usage per query.",
+      "Consolidate agents if functional scope allows."
+    ]
+  },
+  "test_timestamp": "2025-12-19T10:17:57.193405",
+  "test_passed": false
+}

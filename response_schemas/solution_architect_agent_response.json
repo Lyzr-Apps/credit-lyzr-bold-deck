@@ -1,0 +1,38 @@
+{
+  "agent_name": "Solution Architect Agent",
+  "agent_id": "6945260ef6d93e181164e312",
+  "agent_purpose": "Analyze requirements and design optimal agent architecture with component specifications",
+  "description": "Sub-agent that designs system architecture",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "response": "string",
+      "action_taken": "string (optional)",
+      "data": "object (optional, any structured data)",
+      "suggestions": [
+        "string (optional)"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "response": "I've completed the task you requested",
+      "action_taken": "Processed the input and generated output",
+      "data": {
+        "key": "value"
+      },
+      "suggestions": [
+        "You might also want to try X"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Solution Architect Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  }
+}
